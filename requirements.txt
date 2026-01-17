@@ -17,6 +17,7 @@ sentence-transformers>=2.2.2
 langchain>=0.1.0
 langchain-community>=0.0.10
 langchain-core>=0.1.10
+langchain-ollama>=0.1.0
 ollama>=0.1.6
 
 # SQL parsing and validation

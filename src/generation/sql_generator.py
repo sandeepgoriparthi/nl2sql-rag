@@ -6,7 +6,7 @@ import asyncio
 from langchain_core.language_models import BaseLLM
 from langchain_core.prompts import PromptTemplate
 from langchain_core.output_parsers import StrOutputParser
-from langchain_community.llms import Ollama
+from langchain_ollama import OllamaLLM
 
 from src.config import get_settings
 from src.retrieval.context_retriever import RetrievedContext
@@ -56,11 +56,10 @@ class SQLGenerator:
         )
 
         # Use Ollama as the default LLM
-        llm = Ollama(
+        llm = OllamaLLM(
             model=self.settings.ollama_model,
             base_url=self.settings.ollama_base_url,
             temperature=0.0,  # Deterministic for SQL generation
-            system=SQL_GENERATION_SYSTEM_PROMPT,
         )
 
         return llm
@@ -270,11 +269,10 @@ def create_sql_generator(
     """
     settings = get_settings()
 
-    llm = Ollama(
+    llm = OllamaLLM(
         model=model or settings.ollama_model,
         base_url=base_url or settings.ollama_base_url,
         temperature=0.0,
-        system=SQL_GENERATION_SYSTEM_PROMPT,
     )
 
     return SQLGenerator(llm=llm)

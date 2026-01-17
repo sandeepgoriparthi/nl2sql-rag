@@ -1,7 +1,14 @@
 """Streamlit chat interface for NL2SQL RAG system."""
 
+import os
 import sys
 from pathlib import Path
+
+# Fix PyTorch DLL issues on Windows - must be set before importing torch
+os.environ['KMP_DUPLICATE_LIB_OK'] = 'TRUE'
+
+# Import torch first to ensure env var is applied
+import torch
 
 # Add src to path
 sys.path.insert(0, str(Path(__file__).parent.parent))

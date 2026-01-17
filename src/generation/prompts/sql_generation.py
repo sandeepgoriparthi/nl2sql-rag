@@ -28,24 +28,33 @@ DATE FUNCTIONS (SQLite):
 - Days between: julianday(date1) - julianday(date2)"""
 
 
-SQL_GENERATION_PROMPT = """Given the following database schema and business definitions, generate a SQL query for the user's question.
+SQL_GENERATION_PROMPT = """You are an expert SQL query generator. Generate ONLY valid SQL queries - no explanations.
 
+RULES:
+- Use only tables and columns from the schema
+- Use explicit JOIN syntax with aliases
+- Use SQLite date functions: date('now'), date('now', '-30 days')
+- NEVER use DELETE, UPDATE, INSERT, DROP, ALTER
+- Return ONLY the SQL query - no markdown, no explanations
+
+DATABASE SCHEMA:
 {context}
 
 USER QUESTION: {question}
 
-IMPORTANT RULES:
-1. Use ONLY the tables and columns shown in the schema above
-2. For date filtering, use SQLite date functions (date('now', '-30 days'), etc.)
-3. Always include a LIMIT clause (default 100) unless counting or aggregating all records
-4. Use explicit JOINs with proper ON conditions
-5. Return ONLY the SQL query - no explanations, markdown, or additional text
-
 SQL Query:"""
 
 
-SQL_GENERATION_WITH_EXAMPLES_PROMPT = """Given the following database schema and business definitions, generate a SQL query for the user's question.
+SQL_GENERATION_WITH_EXAMPLES_PROMPT = """You are an expert SQL query generator. Generate ONLY valid SQL queries - no explanations.
 
+RULES:
+- Use only tables and columns from the schema below
+- Use explicit JOIN syntax with aliases
+- Use SQLite date functions: date('now'), date('now', '-30 days')
+- NEVER use DELETE, UPDATE, INSERT, DROP, ALTER
+- Return ONLY the SQL query - no markdown, no explanations
+
+DATABASE SCHEMA:
 {context}
 
 EXAMPLE QUERIES:

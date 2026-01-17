@@ -6,7 +6,7 @@ import asyncio
 from langchain_core.language_models import BaseLLM
 from langchain_core.prompts import PromptTemplate
 from langchain_core.output_parsers import StrOutputParser
-from langchain_community.llms import Ollama
+from langchain_ollama import OllamaLLM
 
 from src.config import get_settings
 from src.database.executor import QueryResult
@@ -46,11 +46,10 @@ class ResponseGenerator:
 
     def _create_llm(self) -> BaseLLM:
         """Create the LLM instance based on configuration."""
-        llm = Ollama(
+        llm = OllamaLLM(
             model=self.settings.ollama_model,
             base_url=self.settings.ollama_base_url,
             temperature=0.3,  # Slight creativity for natural responses
-            system=ANSWER_SYNTHESIS_SYSTEM_PROMPT,
         )
         return llm
 
@@ -296,11 +295,10 @@ def create_response_generator(
     """
     settings = get_settings()
 
-    llm = Ollama(
+    llm = OllamaLLM(
         model=model or settings.ollama_model,
         base_url=base_url or settings.ollama_base_url,
         temperature=0.3,
-        system=ANSWER_SYNTHESIS_SYSTEM_PROMPT,
     )
 
     return ResponseGenerator(llm=llm)

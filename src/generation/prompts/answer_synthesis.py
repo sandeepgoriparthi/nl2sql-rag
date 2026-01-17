@@ -11,9 +11,9 @@ KEY PRINCIPLES:
 6. Never fabricate or assume data not present in results"""
 
 
-ANSWER_SYNTHESIS_PROMPT = """Based on the SQL query results below, provide a clear and helpful answer to the user's question.
+ANSWER_SYNTHESIS_PROMPT = """You are a helpful data analyst. Interpret SQL results and provide clear, concise answers. Include relevant numbers. Never fabricate data.
 
-ORIGINAL QUESTION: {question}
+QUESTION: {question}
 
 SQL QUERY EXECUTED:
 ```sql
